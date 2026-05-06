@@ -1,0 +1,222 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #1ABC9C;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* PHONE */
+.phone {
+    width: 92%;
+    max-width: 360px;
+    margin: 10px auto;
+    background: transparent;
+    box-shadow: none;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* TOP */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+/* HEADER */
+.header {
+    background: #e53935;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-weight: bold;
+    font-size: 22px;
+    margin: -12px -12px 12px -12px;
+    border-radius: 18px 18px 0 0;
+}
+
+.header.small {
+    margin: 15px -12px;
+    border-radius: 0;
+    font-size: 18px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    /* 🔥 ticket only white */
+    padding: 12px;
+    border-radius: 18px;
+    box-shadow: none;
+    margin-bottom: 12px;
+    /* 🔥 ORANGE GAP */
+}
+
+/* ROW */
+.row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.label {
+    color: gray;
+    font-size: 14px;
+}
+
+.value {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.value.large {
+    font-size: 20px;
+}
+
+.pass-type {
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/* DIVIDER */
+.divider {
+    border-top: 1px dashed #bbb;
+    margin: 10px 0;
+}
+
+/* CUT EFFECT */
+.ticket-cut {
+    position: relative;
+    margin: 15px 0;
+}
+
+.ticket-cut::before,
+.ticket-cut::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #1ABC9C;
+    border-radius: 50%;
+    top: -10px;
+}
+
+.ticket-cut::before {
+    left: -20px;
+}
+
+.ticket-cut::after {
+    right: -20px;
+}
+
+/* CODE */
+.code {
+    text-align: center;
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+/* LOGO */
+.logo-box {
+    text-align: center;
+    margin: 25px 0 6px;
+}
+
+.logo {
+    width: 180px;
+    margin: 0 auto;
+    display: block;
+    transform-origin: center;
+}
+
+/* ANIMATION */
+@keyframes pulseLogo {
+    0% {
+        transform: scale(0.60);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(0.60);
+    }
+}
+
+.logo-animate {
+    animation: pulseLogo 1.8s infinite ease-in-out;
+}
+
+/* EXPIRY FULL WIDTH */
+.expiry-bar {
+    background: #f5f5f5;
+    color: #555;
+    text-align: center;
+    padding: 6px 0;
+    margin: 8px -12px -12px -12px;
+    border-radius: 0 0 18px 18px;
+    font-size: 15px;
+}
+
+/* QR SECTION */
+.qr-section {
+    margin-top: 12px;
+    /* 🔥 orange gap */
+    padding: 0;
+}
+
+/* QR BUTTON */
+.qr-btn {
+    background: #cfeee2;
+    border: 2px solid #1a8f5a;
+    color: #1a8f5a;
+    padding: 14px;
+    border-radius: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    font-weight: 600;
+    font-size: 16px;
+
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.qr-icon {
+    width: 22px;
+    height: 22px;
+}
+
+/* QR POPUP */
+.qr-popup {
+    position: fixed;
+    bottom: -220px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    transition: 0.4s;
+    opacity: 0;
+}
+
+.qr-popup.show {
+    bottom: 80px;
+    opacity: 1;
+}
+
+/* TIMER */
+#timer {
+    font-weight: bold;
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-9">
+    <meta name="viewport9" content="width=device-width, initial-scale=1.0">
+    <title>PMPML Pass</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="phone">
+
+        <div class="top-bar">
+            <span>✕</span>
+            <span><u style="text-decoration-thickness: 1px; text-underline-offset: 4px;">Need Help?</u> &nbsp;&nbsp; <u
+                    style="text-decoration-thickness: 1px; text-underline-offset: 4px;">All passes</u></span>
+        </div>
+
+        <div class="card">
+
+            <div class="header">
+                पुणे महानगर परिवहन महामंडळ लि.
+            </div>
+
+            <div class="row">
+                <div>
+                    <div class="label">Pass Type</div>
+                    <div class="pass-type">PMC and<br>PCMC</div>
+                </div>
+
+                <div>
+                    <div class="label">ID</div>
+                    <div class="value large">8035</div>
+                </div>
+
+                <div>
+                    <div class="label">Fare</div>
+                    <div class="value large">₹70.8<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3</div>
+                </div>
+            </div>
+
+            <div class="ticket-cut">
+                <div class="divider"></div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <div class="label">Booking Time</div>
+                    <div class="value">02 May, 26 | 09:01 AM</div>
+                </div>
+
+                <div>
+                    <div class="label">Validity Time</div>
+                    <div class="value">02 May, 26 | 11:59 PM</div>
+                </div>
+            </div>
+
+            <div class="code">2604300820L7NMKN</div>
+            <div class="divider"></div>
+
+            <div class="header small">One Day Pass</div>
+
+            <div class="logo-box">
+                <img src="images/pmlogo.png" class="logo logo-animate">
+            </div>
+
+            <div class="expiry-bar">
+                Expires in <span id="timer">15:25:54</span>
+            </div>
+
+        </div>
+
+        <!-- QR SECTION -->
+        <div class="qr-section">
+            <img src="images/qr.png" class="qr-icon">
+            <span>Show QR code</span>
+        </div>
+    </div>
+
+    </div>
+
+    <!-- QR POPUP -->
+    <div class="qr-popup" id="qrPopup">
+        <img src="images/qr1.png" class="qr-img">
+    </div>
+
+    <script>
+        // TIMER
+        let time = 13 * 3600 + 25 * 60 + 54;
+
+        function updateTimer() {
+            let h = Math.floor(time / 3600);
+            let m = Math.floor((time % 3600) / 60);
+            let s = time % 60;
+
+            h = h < 10 ? "0" + h : h;
+            m = m < 10 ? "0" + m : m;
+            s = s < 10 ? "0" + s : s;
+
+            document.getElementById("timer").innerText = `${h}:${m}:${s}`;
+            if (time > 0) time--;
+        }
+        setInterval(updateTimer, 1000);
+
+        // QR POPUP
+        function toggleQR() {
+            document.getElementById("qrPopup").classList.toggle("show");
+        }
+    </script>
+
+</body>
+
+</html>
